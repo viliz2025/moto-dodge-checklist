@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moto Dodge — Cyber Checklist</title>
+  <style>
+    :root {
+      --bg-1: #050014;
+      --bg-2: #09002a;
+      --bg-3: #14002e;
+
+      --neon-pink: #ff2bd6;
+      --neon-blue: #00e5ff;
+      --neon-green: #39ff14;
+      --neon-yellow: #ffe600;
+      --neon-purple: #8b5cf6;
+      --neon-orange: #ff8a00;
+
+      --text: #f8fbff;
+      --muted: #b7c7ff;
+
+      --glass: rgba(10, 16, 45, 0.72);
+      --glass-2: rgba(255, 255, 255, 0.06);
+      --border: rgba(0, 229, 255, 0.35);
+
+      --shadow-blue: 0 0 24px rgba(0, 229, 255, 0.4);
+      --shadow-pink: 0 0 24px rgba(255, 43, 214, 0.38);
+      --shadow-green: 0 0 24px rgba(57, 255, 20, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 43, 214, 0.32), transparent 24%),
+        radial-gradient(circle at 85% 15%, rgba(0, 229, 255, 0.24), transparent 28%),
+        radial-gradient(circle at 50% 95%, rgba(57, 255, 20, 0.15), transparent 24%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 43, 214, 0.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.15));
+      z-index: -3;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255,255,255,0.035) 0px,
+          rgba(255,255,255,0.035) 1px,
+          transparent 2px,
+          transparent 7px
+        );
+      mix-blend-mode: screen;
+      opacity: 0.28;
+      z-index: -2;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 16px 70px;
+      position: relative;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 30px;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      background:
+        linear-gradient(135deg, rgba(255, 43, 214, 0.16), transparent 32%),
+        linear-gradient(225deg, rgba(0, 229, 255, 0.18), transparent 38%),
+        rgba(8, 10, 35, 0.86);
+      box-shadow:
+        var(--shadow-blue),
+        var(--shadow-pink),
+        inset 0 0 40px rgba(255, 255, 255, 0.04);
+      margin-bottom: 22px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -70px;
+      top: -70px;
+      background: radial-gradient(circle, rgba(255, 230, 0, 0.34), transparent 65%);
+      filter: blur(4px);
+    }
+
+    .hero::after {
+      content: "🏍️";
+      position: absolute;
+      right: 30px;
+      bottom: 20px;
+      font-size: 86px;
+      opacity: 0.18;
+      transform: rotate(-12deg);
+      filter: drop-shadow(0 0 18px var(--neon-blue));
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: #dffaff;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(0, 229, 255, 0.09);
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.22);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 7vw, 68px);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 14px rgba(0, 229, 255, 0.8),
+        0 0 26px rgba(255, 43, 214, 0.55);
+    }
+
+    .glitch {
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), var(--neon-yellow));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .formula {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      color: #08111f;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-blue), var(--neon-pink));
+      box-shadow:
+        0 0 22px rgba(57, 255, 20, 0.28),
+        0 0 26px rgba(0, 229, 255, 0.22);
+    }
+
+    .panel {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 0;
+      margin-bottom: 18px;
+      background: linear-gradient(to bottom, rgba(5, 0, 20, 0.96), rgba(5, 0, 20, 0.72));
+      backdrop-filter: blur(14px);
+    }
+
+    .progress-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(8, 12, 38, 0.86);
+      border: 1px solid rgba(255, 43, 214, 0.34);
+      box-shadow:
+        0 0 22px rgba(255, 43, 214, 0.23),
+        0 0 28px rgba(0, 229, 255, 0.18);
+    }
+
+    .progress-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      transform: translateX(-100%);
+      animation: sweep 4.8s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sweep {
+      0% { transform: translateX(-100%); }
+      45% { transform: translateX(100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .progress-title {
+      font-weight: 900;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #eaffff;
+    }
+
+    .progress-number {
+      color: var(--neon-green);
+      font-weight: 900;
+      text-shadow: 0 0 12px rgba(57, 255, 20, 0.75);
+    }
+
+    .progress-bar {
+      height: 16px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.55);
+      position: relative;
+      z-index: 1;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background:
+        linear-gradient(90deg, var(--neon-green), var(--neon-blue), var(--neon-pink), var(--neon-yellow));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.85);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 15px;
+      font-weight: 900;
+      color: var(--text);
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.14);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.15);
+      box-shadow:
+        0 0 16px rgba(0, 229, 255, 0.35),
+        0 0 16px rgba(255, 43, 214, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+      border: none;
+      color: white;
+    }
+
+    .btn-danger {
+      background: rgba(255, 43, 80, 0.14);
+      border: 1px solid rgba(255, 43, 80, 0.5);
+      color: #ffd6e8;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 17px 18px;
+      border-radius: 20px;
+      color: #fff8cc;
+      font-weight: 800;
+      background:
+        linear-gradient(135deg, rgba(255, 230, 0, 0.14), rgba(255, 43, 214, 0.1)),
+        rgba(8, 12, 38, 0.82);
+      border: 1px solid rgba(255, 230, 0, 0.42);
+      box-shadow: 0 0 22px rgba(255, 230, 0, 0.18);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .section {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(0, 229, 255, 0.08), transparent 35%),
+        linear-gradient(225deg, rgba(255, 43, 214, 0.08), transparent 35%),
+        var(--glass);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      box-shadow:
+        0 0 18px rgba(0, 229, 255, 0.13),
+        inset 0 0 30px rgba(255,255,255,0.025);
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(0, 229, 255, 0.45), transparent 18%, transparent 82%, rgba(255,43,214,0.4));
+      opacity: 0.16;
+    }
+
+    .section-header {
+      position: relative;
+      padding: 18px 20px;
+      background: rgba(255,255,255,0.055);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: #efffff;
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin: 6px 0 0;
+      font-size: 14px;
+    }
+
+    .section-count {
+      white-space: nowrap;
+      color: var(--neon-green);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(57, 255, 20, 0.08);
+      border: 1px solid rgba(57, 255, 20, 0.35);
+      box-shadow: 0 0 14px rgba(57, 255, 20, 0.18);
+    }
+
+    .items {
+      padding: 9px;
+      position: relative;
+    }
+
+    .item {
+      display: flex;
+      gap: 13px;
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+      position: relative;
+    }
+
+    .item:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(0, 229, 255, 0.28);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.12);
+    }
+
+    .item input {
+      appearance: none;
+      width: 25px;
+      height: 25px;
+      margin-top: 2px;
+      flex: 0 0 auto;
+      border-radius: 8px;
+      border: 2px solid var(--neon-blue);
+      background: rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .item input:checked {
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+      border-color: var(--neon-green);
+      box-shadow:
+        0 0 14px rgba(57, 255, 20, 0.65),
+        0 0 16px rgba(0, 229, 255, 0.45);
+    }
+
+    .item input:checked::after {
+      content: "✓";
+      color: #020617;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .item-content {
+      flex: 1;
+    }
+
+    .item-title {
+      font-weight: 900;
+      margin-bottom: 3px;
+      color: #ffffff;
+    }
+
+    .item-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .item.done {
+      background:
+        linear-gradient(90deg, rgba(57, 255, 20, 0.11), rgba(0, 229, 255, 0.06));
+      border-color: rgba(57, 255, 20, 0.24);
+    }
+
+    .item.done .item-title {
+      color: #baffc4;
+      text-decoration: line-through;
+      text-decoration-color: rgba(57, 255, 20, 0.8);
+    }
+
+    .code-section {
+      margin-top: 18px;
+    }
+
+    .code-box {
+      white-space: pre-wrap;
+      background:
+        linear-gradient(135deg, rgba(0, 229, 255, 0.08), rgba(255, 43, 214, 0.07)),
+        #050816;
+      border: 1px solid rgba(0, 229, 255, 0.36);
+      border-radius: 18px;
+      padding: 16px;
+      overflow-x: auto;
+      color: #ccfff4;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow:
+        inset 0 0 30px rgba(0,0,0,0.6),
+        0 0 22px rgba(0, 229, 255, 0.12);
+    }
+
+    .copy-prompt-btn {
+      margin: 10px 0 0;
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+      color: #06101e;
+    }
+
+    .footer {
+      color: var(--muted);
+      text-align: center;
+      padding: 30px 0 0;
+      font-size: 14px;
+    }
+
+    .footer span {
+      color: var(--neon-pink);
+      text-shadow: 0 0 12px rgba(255,43,214,0.8);
+      font-weight: 900;
+    }
+
+    @media (min-width: 840px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .section.full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 18px 12px 50px;
+      }
+
+      .hero {
+        padding: 23px 18px;
+        border-radius: 24px;
+      }
+
+      .hero::after {
+        font-size: 58px;
+        right: 16px;
+        bottom: 12px;
+      }
+
+      .section-header {
+        flex-direction: column;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .item {
+        padding: 13px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="badge">⚡ Cyber Roadmap 200k · First Game Asset</div>
+      <h1><span class="glitch">Moto Dodge</span><br>Launch Checklist</h1>
+      <p class="subtitle">
+        Интерактивный чек-лист запуска первой мини-игры: максимум ручной работы, максимум подготовки через ChatGPT,
+        минимум токенов Codex. Цель — не теория, а опубликованная игра и реальные метрики.
+      </p>
+      <div class="formula">
+        🟢 Mission: HTML5 Game → SDK Ready → GitHub Pages → Yandex Games → Moderation → Metrics
+      </div>
+    </section>
+
+    <div class="panel">
+      <div class="progress-card">
+        <div class="progress-top">
+          <div class="progress-title">⚙ System Progress</div>
+          <div class="progress-number" id="progressText">0 из 0 · 0%</div>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" id="copyReportBtn">📋 Скопировать отчёт</button>
+          <button id="scrollTopBtn">⬆ Наверх</button>
+          <button class="btn-danger" id="resetBtn">⛔ Сбросить галочки</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      🧠 Главное правило: Codex не стратег. Codex — технический исполнитель. Чем точнее ТЗ, тем меньше сожжённых токенов.
+    </div>
+
+    <section class="grid" id="checklist"></section>
+
+    <section class="section full code-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧩 Короткий промпт для Codex</h2>
+          <p class="section-desc">Копируется и вставляется в Codex, когда дойдём до генерации 4 файлов.</p>
+        </div>
+      </div>
+
+      <div class="items">
+        <div class="code-box" id="codexPrompt">Создай MVP HTML5-игры Moto Dodge для браузера и будущей загрузки в Яндекс Игры.
+
+Стек:
+- HTML
+- CSS
+- Vanilla JavaScript
+- без npm
+- без React
+- без TypeScript
+- без внешних библиотек
+
+Файлы:
+- index.html
+- style.css
+- game.js
+- README.md
+
+Суть игры:
+Игрок управляет мотоциклом на дороге из 3 полос. Сверху вниз едут машины. Игрок двигается влево/вправо и уворачивается. При столкновении игра заканчивается. Счёт растёт за время или за пройденные машины. Есть лучший результат в localStorage.
+
+Экраны:
+1. Стартовый экран:
+- Moto Dodge
+- «Уворачивайся от машин и набери максимум очков»
+- кнопка «Старт»
+- подсказка: «ПК: стрелки влево/вправо или A/D. Телефон: нажимай слева/справа»
+
+2. Игровой экран:
+- дорога на 3 полосы
+- игрок
+- препятствия
+- текущий счёт
+- лучший счёт
+
+3. Экран проигрыша:
+- «Игра окончена»
+- счёт
+- лучший счёт
+- кнопка «Играть снова»
+- кнопка «Главное меню»
+
+Управление:
+- ПК: ArrowLeft / ArrowRight / A / D
+- телефон: касание левой половины поля = влево, правой половины = вправо
+
+Yandex Games SDK:
+- в index.html подключить SDK Яндекс Игр через путь /sdk.js;
+- в game.js сделать безопасные функции:
+  initYandexSDK()
+  showFullscreenAd()
+  showRewardedAd(onReward)
+  gameplayStart()
+  gameplayStop()
+  pauseGame()
+  resumeGame()
+
+Важно:
+- если window.YaGames недоступен, игра должна работать без SDK;
+- не должно быть ошибок в консоли;
+- в fallback-режиме рекламные функции просто пишут console.log;
+- рекламу вызывать только через ysdk.adv.showFullscreenAdv и ysdk.adv.showRewardedVideo;
+- fullscreen можно пробовать показывать после каждого 3-го проигрыша;
+- rewarded подготовить как функцию, но не делать игру зависимой от рекламы.
+
+Технические требования:
+- адаптация под мобильный экран;
+- без горизонтальной прокрутки;
+- игра открывается как обычный статический сайт;
+- без лишних функций;
+- без магазина, уровней, авторизации, Supabase, лидербордов, покупок и сервера.
+
+Верни:
+1. полный код index.html;
+2. полный код style.css;
+3. полный код game.js;
+4. полный код README.md;
+5. короткую инструкцию запуска.</div>
+
+        <button class="copy-prompt-btn" id="copyPromptBtn">⚡ Скопировать промпт для Codex</button>
+      </div>
+    </section>
+
+    <div class="footer">
+      <span>Moto Dodge</span> · Cyber Checklist · Roadmap 200k
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "moto-dodge-cyber-checklist-v2";
+
+    const sections = [
+      {
+        id: "stage-0",
+        title: "Этап 0. Подготовка до Codex",
+        desc: "Сокращаем неопределённость до того, как тратить токены Codex.",
+        items: [
+          {
+            id: "fix-game",
+            title: "Зафиксировать игру: Moto Dodge",
+            note: "Первая игра — мотоцикл на дороге, 3 полосы, уворачивание от машин."
+          },
+          {
+            id: "fix-stack",
+            title: "Зафиксировать стек: HTML/CSS/Vanilla JavaScript",
+            note: "Без npm, React, TypeScript, Phaser, backend и базы данных."
+          },
+          {
+            id: "fix-platform",
+            title: "Зафиксировать платформу: Яндекс Игры",
+            note: "GitHub Pages используется как тестовая ссылка, но игра сразу готовится под Яндекс Игры."
+          },
+          {
+            id: "fix-sdk",
+            title: "Зафиксировать безопасную поддержку Yandex Games SDK",
+            note: "Игра должна работать и без SDK: локально, на GitHub Pages и в fallback-режиме."
+          },
+          {
+            id: "prepare-prompt",
+            title: "Подготовить точный промпт для Codex",
+            note: "Codex не выбирает жанр и не придумывает архитектуру — только создаёт 4 файла по ТЗ."
+          }
+        ]
+      },
+      {
+        id: "github-repo",
+        title: "Этап 1. Репозиторий GitHub",
+        desc: "Это ручная работа, Codex здесь не нужен.",
+        items: [
+          {
+            id: "create-repo",
+            title: "Создать новый GitHub-репозиторий",
+            note: "Рекомендуемое название: moto-dodge."
+          },
+          {
+            id: "repo-public",
+            title: "Сделать репозиторий публичным",
+            note: "Для GitHub Pages и проверки ссылки лучше использовать Public."
+          },
+          {
+            id: "repo-readme",
+            title: "Создать README.md, если GitHub предлагает",
+            note: "Можно оставить пустым или позже заменить версией от Codex."
+          },
+          {
+            id: "repo-main",
+            title: "Проверить, что основная ветка называется main",
+            note: "Это понадобится при включении GitHub Pages."
+          }
+        ]
+      },
+      {
+        id: "codex-first",
+        title: "Этап 2. Первый запуск Codex",
+        desc: "Codex получает только точную техническую задачу.",
+        items: [
+          {
+            id: "send-prompt",
+            title: "Вставить короткий промпт в Codex",
+            note: "Использовать промпт из блока ниже на этой странице."
+          },
+          {
+            id: "no-extra",
+            title: "Не просить Codex придумывать игру",
+            note: "Нельзя давать задачу: «придумай игру и сделай её»."
+          },
+          {
+            id: "get-index",
+            title: "Получить полный код index.html",
+            note: "Главный HTML-файл игры."
+          },
+          {
+            id: "get-css",
+            title: "Получить полный код style.css",
+            note: "Стили игры и адаптация под мобильный экран."
+          },
+          {
+            id: "get-js",
+            title: "Получить полный код game.js",
+            note: "Логика игры, управление, счёт, SDK fallback."
+          },
+          {
+            id: "get-readme",
+            title: "Получить полный код README.md",
+            note: "Описание проекта, запуск, GitHub Pages, Яндекс Игры."
+          }
+        ]
+      },
+      {
+        id: "manual-files",
+        title: "Этап 3. Ручное создание файлов",
+        desc: "Не тратим Codex на действия, которые можно сделать руками.",
+        items: [
+          {
+            id: "create-index",
+            title: "Создать файл index.html",
+            note: "Вставить код, который дал Codex."
+          },
+          {
+            id: "create-style",
+            title: "Создать файл style.css",
+            note: "Вставить код, который дал Codex."
+          },
+          {
+            id: "create-game",
+            title: "Создать файл game.js",
+            note: "Вставить код, который дал Codex."
+          },
+          {
+            id: "create-readme",
+            title: "Создать или заменить README.md",
+            note: "Вставить код README, который дал Codex."
+          },
+          {
+            id: "commit-files",
+            title: "Нажать Commit changes",
+            note: "После коммита файлы должны появиться в репозитории."
+          }
+        ]
+      },
+      {
+        id: "manual-test",
+        title: "Этап 4. Ручная проверка игры",
+        desc: "Сначала проверяем сами. Codex вызываем только при конкретной ошибке.",
+        items: [
+          {
+            id: "test-open",
+            title: "Игра открывается",
+            note: "Нет белого экрана, страница загружается."
+          },
+          {
+            id: "test-start-screen",
+            title: "Есть стартовый экран",
+            note: "Видны название, описание и кнопка «Старт»."
+          },
+          {
+            id: "test-start-button",
+            title: "Кнопка «Старт» работает",
+            note: "После нажатия начинается игровой раунд."
+          },
+          {
+            id: "test-player",
+            title: "Мотоцикл отображается",
+            note: "Игрок виден на дороге."
+          },
+          {
+            id: "test-move-pc",
+            title: "Работает управление на ПК",
+            note: "Стрелки влево/вправо и A/D двигают игрока."
+          },
+          {
+            id: "test-obstacles",
+            title: "Появляются машины/препятствия",
+            note: "Препятствия движутся сверху вниз."
+          },
+          {
+            id: "test-score",
+            title: "Счёт увеличивается",
+            note: "Очки растут за время или за пройденные препятствия."
+          },
+          {
+            id: "test-collision",
+            title: "Столкновение завершает игру",
+            note: "После удара появляется экран проигрыша."
+          },
+          {
+            id: "test-restart",
+            title: "Работает кнопка «Играть снова»",
+            note: "Раунд перезапускается без перезагрузки страницы."
+          },
+          {
+            id: "test-best",
+            title: "Лучший результат сохраняется",
+            note: "После перезагрузки страницы рекорд остаётся."
+          }
+        ]
+      },
+      {
+        id: "console-test",
+        title: "Этап 5. Проверка консоли",
+        desc: "Важно отделить нормальный fallback от реальной ошибки.",
+        items: [
+          {
+            id: "open-console",
+            title: "Открыть DevTools → Console",
+            note: "В Chrome: F12 или правый клик → Inspect → Console."
+          },
+          {
+            id: "fallback-ok",
+            title: "Проверить fallback-режим SDK",
+            note: "Нормально, если есть сообщение вроде: Yandex SDK unavailable: fallback mode."
+          },
+          {
+            id: "no-red-errors",
+            title: "Проверить отсутствие красных ошибок",
+            note: "Плохо, если есть ReferenceError, TypeError, Uncaught, YaGames is not defined."
+          },
+          {
+            id: "copy-error",
+            title: "Если есть ошибка — скопировать её текст",
+            note: "Не отправлять Codex «всё сломалось». Сначала принести ошибку в ChatGPT."
+          }
+        ]
+      },
+      {
+        id: "mobile-test",
+        title: "Этап 6. Проверка на телефоне",
+        desc: "Первая игра должна быть пригодна для мобильного браузера.",
+        items: [
+          {
+            id: "open-phone",
+            title: "Открыть игру на телефоне",
+            note: "После публикации GitHub Pages открыть ссылку с телефона."
+          },
+          {
+            id: "no-horizontal-scroll",
+            title: "Проверить отсутствие горизонтальной прокрутки",
+            note: "Игра не должна вылезать за экран."
+          },
+          {
+            id: "mobile-buttons",
+            title: "Проверить удобство кнопок",
+            note: "Кнопки «Старт» и «Играть снова» должны нажиматься пальцем."
+          },
+          {
+            id: "mobile-control",
+            title: "Проверить мобильное управление",
+            note: "Левая половина поля — влево, правая половина — вправо."
+          },
+          {
+            id: "mobile-gameover",
+            title: "Проверить экран проигрыша на телефоне",
+            note: "Счёт, рекорд и кнопки должны быть видны полностью."
+          }
+        ]
+      },
+      {
+        id: "github-pages",
+        title: "Этап 7. GitHub Pages",
+        desc: "Публикуем тестовую ссылку руками.",
+        items: [
+          {
+            id: "pages-settings",
+            title: "Открыть Settings репозитория",
+            note: "Раздел настроек текущего репозитория."
+          },
+          {
+            id: "pages-section",
+            title: "Открыть Pages",
+            note: "Левое меню: Pages."
+          },
+          {
+            id: "pages-source",
+            title: "Выбрать Deploy from a branch",
+            note: "Источник публикации — ветка."
+          },
+          {
+            id: "pages-branch",
+            title: "Выбрать branch: main",
+            note: "Папка: /root."
+          },
+          {
+            id: "pages-save",
+            title: "Нажать Save",
+            note: "GitHub начнёт публикацию."
+          },
+          {
+            id: "pages-link",
+            title: "Получить публичную ссылку",
+            note: "Открыть ссылку на ПК и телефоне."
+          }
+        ]
+      },
+      {
+        id: "yandex-archive",
+        title: "Этап 8. Архив для Яндекс Игр",
+        desc: "Важно: index.html должен лежать на верхнем уровне архива.",
+        items: [
+          {
+            id: "archive-check-files",
+            title: "Проверить состав файлов",
+            note: "В архиве должны быть index.html, style.css, game.js, README.md."
+          },
+          {
+            id: "archive-root",
+            title: "Проверить верхний уровень архива",
+            note: "Правильно: index.html сразу в корне. Неправильно: moto-dodge-main/index.html."
+          },
+          {
+            id: "archive-create",
+            title: "Собрать ZIP-архив",
+            note: "Можно скачать файлы с GitHub или собрать локально."
+          },
+          {
+            id: "archive-name",
+            title: "Назвать архив понятно",
+            note: "Например: moto-dodge-yandex-v1.zip."
+          }
+        ]
+      },
+      {
+        id: "yandex-games",
+        title: "Этап 9. Яндекс Игры",
+        desc: "Цель — не черновик, а загрузка, модерация, публикация и метрики.",
+        items: [
+          {
+            id: "yandex-create",
+            title: "Создать игру в кабинете разработчика Яндекс Игр",
+            note: "Заполнить базовые данные проекта."
+          },
+          {
+            id: "yandex-title",
+            title: "Заполнить название игры",
+            note: "Рабочий вариант: Moto Dodge или «Мото-объезд»."
+          },
+          {
+            id: "yandex-desc",
+            title: "Добавить описание игры",
+            note: "Описание можно подготовить через ChatGPT."
+          },
+          {
+            id: "yandex-upload",
+            title: "Загрузить ZIP-архив",
+            note: "Архив должен содержать index.html на верхнем уровне."
+          },
+          {
+            id: "yandex-preview",
+            title: "Проверить предпросмотр",
+            note: "Игра должна запускаться внутри среды Яндекс Игр."
+          },
+          {
+            id: "yandex-sdk",
+            title: "Проверить, что SDK не ломает игру",
+            note: "Инициализация должна быть безопасной."
+          },
+          {
+            id: "yandex-submit",
+            title: "Отправить на модерацию",
+            note: "После технической проверки отправить проект."
+          },
+          {
+            id: "yandex-published",
+            title: "Зафиксировать публикацию",
+            note: "Добавить ссылку на опубликованную игру в Roadmap 200k."
+          }
+        ]
+      },
+      {
+        id: "metrics",
+        title: "Этап 10. Первые метрики",
+        desc: "Смысл этапа — не красота, а реальные данные.",
+        items: [
+          {
+            id: "metric-views",
+            title: "Зафиксировать показы",
+            note: "Сколько раз игру увидели/открыли."
+          },
+          {
+            id: "metric-starts",
+            title: "Зафиксировать запуски",
+            note: "Сколько раз игроки начали игру."
+          },
+          {
+            id: "metric-rounds",
+            title: "Зафиксировать количество раундов",
+            note: "Понимают ли игроки механику и нажимают ли рестарт."
+          },
+          {
+            id: "metric-duration",
+            title: "Зафиксировать среднее время игры",
+            note: "Не слишком ли игра короткая, сложная или скучная."
+          },
+          {
+            id: "metric-restarts",
+            title: "Зафиксировать рестарты",
+            note: "Есть ли желание сыграть ещё раз после проигрыша."
+          },
+          {
+            id: "metric-mobile",
+            title: "Проверить мобильное поведение",
+            note: "Если мобильные игроки быстро уходят — смотреть управление и размер экрана."
+          },
+          {
+            id: "metric-next",
+            title: "Принять решение о следующей итерации",
+            note: "Упростить, усложнить, улучшить визуал, добавить рекламу или вторую жизнь."
+          }
+        ]
+      }
+    ];
+
+    const state = loadState();
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getAllItems() {
+      return sections.flatMap(section => section.items);
+    }
+
+    function renderChecklist() {
+      const root = document.getElementById("checklist");
+      root.innerHTML = "";
+
+      sections.forEach(section => {
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "section";
+
+        const doneCount = section.items.filter(item => state[item.id]).length;
+        const totalCount = section.items.length;
+
+        sectionEl.innerHTML = `
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">${section.title}</h2>
+              <p class="section-desc">${section.desc}</p>
+            </div>
+            <div class="section-count" data-section-count="${section.id}">
+              ${doneCount}/${totalCount}
+            </div>
+          </div>
+          <div class="items"></div>
+        `;
+
+        const itemsRoot = sectionEl.querySelector(".items");
+
+        section.items.forEach(item => {
+          const itemEl = document.createElement("label");
+          itemEl.className = "item" + (state[item.id] ? " done" : "");
+          itemEl.innerHTML = `
+            <input type="checkbox" data-id="${item.id}" ${state[item.id] ? "checked" : ""}>
+            <div class="item-content">
+              <div class="item-title">${item.title}</div>
+              <div class="item-note">${item.note}</div>
+            </div>
+          `;
+
+          itemsRoot.appendChild(itemEl);
+        });
+
+        root.appendChild(sectionEl);
+      });
+
+      document.querySelectorAll("input[type='checkbox']").forEach(input => {
+        input.addEventListener("change", event => {
+          const id = event.target.dataset.id;
+          state[id] = event.target.checked;
+          saveState();
+
+          const itemEl = event.target.closest(".item");
+          itemEl.classList.toggle("done", event.target.checked);
+
+          updateProgress();
+          updateSectionCounts();
+        });
+      });
+
+      updateProgress();
+    }
+
+    function updateSectionCounts() {
+      sections.forEach(section => {
+        const doneCount = section.items.filter(item => state[item.id]).length;
+        const totalCount = section.items.length;
+        const countEl = document.querySelector(`[data-section-count="${section.id}"]`);
+
+        if (countEl) {
+          countEl.textContent = `${doneCount}/${totalCount}`;
+        }
+      });
+    }
+
+    function updateProgress() {
+      const items = getAllItems();
+      const total = items.length;
+      const done = items.filter(item => state[item.id]).length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById("progressText").textContent = `${done} из ${total} · ${percent}%`;
+      document.getElementById("progressFill").style.width = `${percent}%`;
+    }
+
+    function resetChecklist() {
+      const confirmed = confirm("Сбросить все галочки чек-листа?");
+      if (!confirmed) return;
+
+      localStorage.removeItem(STORAGE_KEY);
+      Object.keys(state).forEach(key => delete state[key]);
+      renderChecklist();
+    }
+
+    function copyReport() {
+      const items = getAllItems();
+      const done = items.filter(item => state[item.id]);
+      const notDone = items.filter(item => !state[item.id]);
+      const percent = Math.round((done.length / items.length) * 100);
+
+      const report = [
+        "Отчёт по чек-листу Moto Dodge",
+        "",
+        `Прогресс: ${done.length} из ${items.length} · ${percent}%`,
+        "",
+        "Выполнено:",
+        ...done.map(item => `- [x] ${item.title}`),
+        "",
+        "Осталось:",
+        ...notDone.map(item => `- [ ] ${item.title}`)
+      ].join("\n");
+
+      navigator.clipboard.writeText(report)
+        .then(() => alert("Отчёт скопирован в буфер обмена."))
+        .catch(() => alert("Не удалось скопировать отчёт. Можно выделить текст вручную."));
+    }
+
+    function copyPrompt() {
+      const prompt = document.getElementById("codexPrompt").innerText;
+
+      navigator.clipboard.writeText(prompt)
+        .then(() => alert("Промпт для Codex скопирован."))
+        .catch(() => alert("Не удалось скопировать промпт. Можно выделить текст вручную."));
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", resetChecklist);
+    document.getElementById("copyReportBtn").addEventListener("click", copyReport);
+    document.getElementById("copyPromptBtn").addEventListener("click", copyPrompt);
+    document.getElementById("scrollTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderChecklist();
+  </script>
+</body>
+</html>
